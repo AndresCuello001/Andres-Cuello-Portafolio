@@ -43,7 +43,7 @@ const Carousel = styled.aside`
 
 const Topbar = styled.div`
   display: flex;
-  min-height: 46px;
+  min-height: 56px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -66,17 +66,28 @@ const Topbar = styled.div`
   }
 `
 
+const TopbarActions = styled.div`
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+`
+
 const ImageViewport = styled.div`
   position: relative;
   display: grid;
   overflow: hidden;
   min-width: 0;
-  aspect-ratio: 1.44;
+  aspect-ratio: 2.05;
   place-items: center;
   padding: clamp(10px, 1.3vw, 16px);
   background:
     linear-gradient(135deg, rgb(255 255 255 / 5%), transparent 38%),
     ${colors.ink};
+
+  @media (max-width: 640px) {
+    aspect-ratio: 1.7;
+  }
 `
 
 const ProjectImage = styled.img`
@@ -84,7 +95,7 @@ const ProjectImage = styled.img`
   width: 100%;
   height: 100%;
   max-width: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center top;
   animation: image-change 640ms ${motion.ease} both;
 
@@ -154,10 +165,6 @@ const ProjectLink = styled.a`
 `
 
 const Controls = styled.div`
-  position: absolute;
-  z-index: 2;
-  top: 58px;
-  right: 12px;
   display: flex;
   gap: 6px;
 `
@@ -248,7 +255,17 @@ export function ProjectCarousel() {
     >
       <Topbar>
         <strong>Vista real del producto</strong>
-        <span>0{activeIndex + 1} / 0{projects.length}</span>
+        <TopbarActions>
+          <span>0{activeIndex + 1} / 0{projects.length}</span>
+          <Controls>
+            <ControlButton type="button" aria-label="Proyecto anterior" onClick={selectPrevious}>
+              <ChevronLeft size={17} aria-hidden="true" />
+            </ControlButton>
+            <ControlButton type="button" aria-label="Proyecto siguiente" onClick={selectNext}>
+              <ChevronRight size={17} aria-hidden="true" />
+            </ControlButton>
+          </Controls>
+        </TopbarActions>
       </Topbar>
 
       <ImageViewport>
@@ -269,15 +286,6 @@ export function ProjectCarousel() {
           Ver detalles técnicos <ArrowUpRight size={15} aria-hidden="true" />
         </ProjectLink>
       </ProjectCaption>
-
-      <Controls>
-        <ControlButton type="button" aria-label="Proyecto anterior" onClick={selectPrevious}>
-          <ChevronLeft size={17} aria-hidden="true" />
-        </ControlButton>
-        <ControlButton type="button" aria-label="Proyecto siguiente" onClick={selectNext}>
-          <ChevronRight size={17} aria-hidden="true" />
-        </ControlButton>
-      </Controls>
 
       <Pagination aria-label="Seleccionar proyecto">
         {projects.map((project, index) => (
