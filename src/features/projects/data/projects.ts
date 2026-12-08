@@ -1,8 +1,32 @@
 import carIsRdImage from '@/assets/projects/carisrd-dashboard.png'
+import neckingtonImage from '@/assets/projects/neckington-dashboard.png'
 import stockPilotImage from '@/assets/projects/stockpilot-dashboard.png'
 import turnoFlowImage from '@/assets/projects/turnoflow-dashboard.png'
 
 export const projects = [
+  {
+    slug: 'neckington',
+    name: 'Neckington',
+    className: 'project--green',
+    category: 'CRM de contactos y equipos',
+    promise: 'Una agenda personal con espacio para trabajar en equipo.',
+    context: 'El directorio reúne contactos y actividad reciente; la gestión de equipo incorpora vistas y acciones según el rol.',
+    statement: 'Aplicación full stack para gestionar contactos personales y colaborar con equipos, con una interfaz en React y una API ASP.NET Core.',
+    evidence: 'Directorio en React, autenticación JWT y gestión de equipo basada en roles.',
+    statusNote: 'Proyecto en evolución: la captura muestra datos de demostración. Agenda y cartera de clientes están previstas para una etapa posterior.',
+    highlights: ['C#', '.NET 9', 'React + TypeScript', 'EF Core', 'SQL Server'],
+    stackIntro: 'La API identifica al propietario del contacto y restringe las operaciones de gestión de equipo según el rol; el frontend presenta los controles correspondientes.',
+    stack: [
+      { title: 'API y seguridad', items: ['C#', '.NET 9', 'ASP.NET Core', 'Identity · JWT Bearer'] },
+      { title: 'Aplicación', items: ['Clean Architecture', 'Casos de uso', 'Validación de reglas'] },
+      { title: 'Datos y pruebas', items: ['EF Core', 'SQL Server', 'Migraciones · MSTest'] },
+      { title: 'Frontend', items: ['React 19', 'TypeScript', 'Vite', 'Bootstrap 5'] },
+    ],
+    image: neckingtonImage,
+    imageAlt: 'Dashboard de Neckington con directorio de contactos, buscador y actividad reciente',
+    url: 'https://github.com/AndresCuello001/Neckington',
+    frontendUrl: 'https://github.com/AndresCuello001/neckington-Frontend',
+  },
   {
     slug: 'carisrd',
     name: 'CarIsRD',

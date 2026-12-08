@@ -2,6 +2,7 @@ import styled from '@emotion/styled'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { projects } from '@/features/projects/data/projects'
+import { ProjectBrand } from '@/features/projects/components/ProjectBrand'
 import { colors, motion } from '@/shared/styles/tokens'
 
 const Carousel = styled.aside`
@@ -27,6 +28,11 @@ const Carousel = styled.aside`
   &.project--black {
     --project-accent: #e8a33b;
     --project-soft: #f6dfb9;
+  }
+
+  &.project--green {
+    --project-accent: #174d3c;
+    --project-soft: #cfe4da;
   }
 
   @keyframes carousel-enter {
@@ -67,7 +73,7 @@ const ImageViewport = styled.div`
   min-width: 0;
   aspect-ratio: 1.44;
   place-items: center;
-  padding: clamp(6px, 1vw, 12px);
+  padding: clamp(10px, 1.3vw, 16px);
   background:
     linear-gradient(135deg, rgb(255 255 255 / 5%), transparent 38%),
     ${colors.ink};
@@ -80,10 +86,10 @@ const ProjectImage = styled.img`
   max-width: 100%;
   object-fit: contain;
   object-position: center top;
-  animation: image-change 360ms ${motion.ease} both;
+  animation: image-change 640ms ${motion.ease} both;
 
   @keyframes image-change {
-    from { opacity: 0.3; transform: scale(1.012); }
+    from { opacity: 0; transform: translateX(12px) scale(1.008); }
     to { opacity: 1; transform: scale(1); }
   }
 `
@@ -127,6 +133,11 @@ const CaptionKicker = styled.p`
   font-weight: 720;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+`
+
+const CaptionBrand = styled.div`
+  --project-accent: var(--project-soft);
+  margin-top: 3px;
 `
 
 const ProjectLink = styled.a`
@@ -214,7 +225,7 @@ export function ProjectCarousel() {
 
     const timer = window.setTimeout(() => {
       setActiveIndex((current) => (current + 1) % projects.length)
-    }, 2000)
+    }, 6000)
 
     return () => window.clearTimeout(timer)
   }, [activeIndex, isPaused, reduceMotion])
@@ -251,7 +262,7 @@ export function ProjectCarousel() {
       <ProjectCaption aria-live={isPaused ? 'polite' : 'off'}>
         <CaptionCopy>
           <CaptionKicker>{activeProject.category}</CaptionKicker>
-          <strong>{activeProject.name}</strong>
+          <CaptionBrand><ProjectBrand name={activeProject.name} compact /></CaptionBrand>
           <span>{activeProject.evidence}</span>
         </CaptionCopy>
         <ProjectLink href={`/proyectos/${activeProject.slug}`} target="_blank" rel="noreferrer">

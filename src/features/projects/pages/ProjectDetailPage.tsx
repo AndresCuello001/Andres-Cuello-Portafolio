@@ -23,6 +23,12 @@ const DetailPage = styled.article`
     --project-accent: ${colors.black};
     --project-soft: #dde1e7;
   }
+
+
+  &.project--green {
+    --project-accent: #174d3c;
+    --project-soft: #cfe4da;
+  }
 `
 
 const DetailHero = styled.section`
@@ -314,6 +320,8 @@ const RepositoryBand = styled.section`
     background: ${colors.white};
     color: var(--project-accent);
   }
+
+
 `
 
 export function ProjectDetailPage() {
@@ -336,15 +344,21 @@ export function ProjectDetailPage() {
           <ProjectName id="project-title">{project.name}</ProjectName>
           <ProjectPromise>{project.promise}</ProjectPromise>
           <ProjectStatement>{project.statement}</ProjectStatement>
+          {'statusNote' in project && <ProjectStatement>{project.statusNote}</ProjectStatement>}
           <HeroActions>
             <ActionLink href={project.url} target="_blank" rel="noreferrer">
-              Ver repositorio <GitFork size={17} aria-hidden="true" />
+              {'frontendUrl' in project ? 'Código backend' : 'Ver repositorio'} <GitFork size={17} aria-hidden="true" />
             </ActionLink>
+            {'frontendUrl' in project && (
+              <ActionLink href={project.frontendUrl} target="_blank" rel="noreferrer">
+                Código frontend <GitFork size={17} aria-hidden="true" />
+              </ActionLink>
+            )}
           </HeroActions>
         </HeroCopy>
         <ProjectVisual>
           <img src={project.image} alt={project.imageAlt} />
-          <figcaption>Captura funcional del proyecto {project.name}.</figcaption>
+          <figcaption>{'frontendUrl' in project ? 'Interfaz del directorio con datos de demostración.' : `Captura funcional del proyecto ${project.name}.`}</figcaption>
         </ProjectVisual>
       </DetailHero>
 

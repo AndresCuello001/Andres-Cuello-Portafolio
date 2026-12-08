@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { ProjectCarousel } from '@/features/home/components/ProjectCarousel'
+import { ProjectBrand } from '@/features/projects/components/ProjectBrand'
 import { projects, type PortfolioProject } from '@/features/projects/data/projects'
 import { siteConfig } from '@/shared/config/site'
 import { colors, motion } from '@/shared/styles/tokens'
@@ -162,7 +163,7 @@ const AboutHeading = styled.div`
 const AboutLabel = styled.p`
   margin: 0 0 28px;
   color: ${colors.blue};
-  font-size: 0.82rem;
+  font-size: clamp(0.92rem, 1.1vw, 1.08rem);
   font-weight: 680;
   letter-spacing: 0.04em;
   opacity: 0;
@@ -186,7 +187,7 @@ const AboutTitleGroup = styled.div`
 const AboutTitle = styled.h2`
   margin: 0;
   color: ${colors.blue};
-  font-size: clamp(3.4rem, 6.6vw, 7.4rem);
+  font-size: clamp(3.85rem, 7.4vw, 8.25rem);
   font-weight: 760;
   line-height: 0.9;
   letter-spacing: -0.075em;
@@ -338,6 +339,12 @@ const ProjectShowcase = styled.article`
     --project-accent: ${colors.black};
     --project-soft: #dde1e7;
   }
+
+
+  &.project--green {
+    --project-accent: #174d3c;
+    --project-soft: #cfe4da;
+  }
 `
 
 const ProjectGrid = styled.div`
@@ -376,10 +383,7 @@ const ProjectHeader = styled.div`
 const ProjectName = styled.h2`
   margin: 0;
   color: var(--project-accent);
-  font-size: clamp(3rem, 8vw, 7.5rem);
-  font-weight: 680;
-  line-height: 0.88;
-  letter-spacing: -0.075em;
+  font-size: inherit;
 `
 
 const ProjectStatement = styled.p`
@@ -456,6 +460,27 @@ const ProjectActions = styled.div`
   }
 `
 
+const FeaturedVisual = styled.figure`
+  max-width: 1080px;
+  margin: 56px 10px 10px 0;
+  border: 2px solid var(--project-accent);
+  background: ${colors.white};
+  box-shadow: 10px 10px 0 var(--project-soft);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    padding: 16px 20px;
+    color: ${colors.ink};
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+`
+
 function ProjectCase({ project }: { project: PortfolioProject }) {
   const sectionRef = useRef<HTMLElement>(null)
   const [visible, setVisible] = useState(false)
@@ -469,7 +494,7 @@ function ProjectCase({ project }: { project: PortfolioProject }) {
         setVisible(true)
         observer.disconnect()
       }
-    }, { threshold: 0.2 })
+    }, { threshold: 0.08 })
 
     observer.observe(section)
     return () => observer.disconnect()
@@ -484,7 +509,9 @@ function ProjectCase({ project }: { project: PortfolioProject }) {
       <ProjectGrid>
         <ProjectStory>
           <ProjectHeader>
-            <ProjectName id={`proyecto-${project.name.toLowerCase()}`}>{project.name}</ProjectName>
+            <ProjectName id={`proyecto-${project.name.toLowerCase()}`}>
+              <ProjectBrand name={project.name} />
+            </ProjectName>
             <ProjectStatement>{project.statement}</ProjectStatement>
           </ProjectHeader>
           <ProjectTrace aria-label={`Tecnologías principales de ${project.name}`}>
@@ -495,9 +522,20 @@ function ProjectCase({ project }: { project: PortfolioProject }) {
               Ver detalles técnicos <ArrowUpRight size={16} aria-hidden="true" />
             </a>
             <a href={project.url} target="_blank" rel="noreferrer">
-              Ver repositorio <GitFork size={16} aria-hidden="true" />
+              {'frontendUrl' in project ? 'Código backend' : 'Ver repositorio'} <GitFork size={16} aria-hidden="true" />
             </a>
+            {'frontendUrl' in project && (
+              <a href={project.frontendUrl} target="_blank" rel="noreferrer">
+                Código frontend <GitFork size={16} aria-hidden="true" />
+              </a>
+            )}
           </ProjectActions>
+          {'frontendUrl' in project && (
+            <FeaturedVisual>
+              <img src={project.image} alt={project.imageAlt} loading="lazy" />
+              <figcaption>Interfaz de Neckington: vista previa del directorio con datos de demostración.</figcaption>
+            </FeaturedVisual>
+          )}
         </ProjectStory>
       </ProjectGrid>
     </ProjectShowcase>
